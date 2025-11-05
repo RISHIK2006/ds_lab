@@ -1,0 +1,12 @@
+install.packages("rpart")
+install.packages("caret")
+library(rpart)
+library(caret)
+data(iris)
+set.seed(123)
+trainIndex <- createDataPartition(iris$Species, p=0.7, list=FALSE)
+train <- iris[trainIndex,]; test <- iris[-trainIndex,]
+model <- rpart(Species ~ ., data=train, method="class")
+pred <- predict(model, test, type="class")
+confusionMatrix(pred, test$Species)
+plot(model); text(model)

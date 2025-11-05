@@ -1,0 +1,12 @@
+install.packages("stats")
+library(stats)
+data(iris)
+iris$IsSetosa <- ifelse(iris$Species=="setosa",1,0)
+model <- glm(IsSetosa ~ Sepal.Length + Sepal.Width + Petal.Length + Petal.Width, data=iris, family=binomial)
+summary(model)
+pred_prob <- predict(model, type="response")
+pred_class <- ifelse(pred_prob > 0.5, 1, 0)
+acc <- mean(pred_class == iris$IsSetosa)
+mae <- mean(abs(pred_prob - iris$IsSetosa))
+mse <- mean((pred_prob - iris$IsSetosa)^2)
+acc; mae; mse

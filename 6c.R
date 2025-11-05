@@ -1,0 +1,8 @@
+install.packages("MASS")
+install.packages("foreign")
+library(MASS)
+library(foreign)
+data <- read.csv("https://stats.idre.ucla.edu/stat/data/binary.csv")
+model <- glm(admit ~ gre + gpa + rank, data=data, family=binomial)
+summary(model)
+predict(model, type="response")

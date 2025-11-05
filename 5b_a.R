@@ -1,0 +1,6 @@
+install.packages("stats")
+library(stats)
+data(mtcars)
+model <- lm(mpg ~ wt + hp, data=mtcars)
+summary(model)
+heatmap(cor(mtcars))

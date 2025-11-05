@@ -1,0 +1,11 @@
+install.packages("stats")
+library(stats)
+data(mtcars)
+model <- lm(mpg ~ wt + hp, data=mtcars)
+pred <- predict(model)
+acc <- cor(pred, mtcars$mpg)
+mean_val <- mean(mtcars$mpg)
+median_val <- median(mtcars$mpg)
+mode_val <- as.numeric(names(sort(table(mtcars$mpg), decreasing=TRUE)[1]))
+IQR_val <- IQR(mtcars$mpg)
+acc; mean_val; median_val; mode_val; IQR_val

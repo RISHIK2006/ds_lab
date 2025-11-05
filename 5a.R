@@ -1,0 +1,7 @@
+install.packages("stats")
+library(stats)
+data(iris)
+cor(iris[,1:4])
+cov(iris[,1:4])
+heatmap(cor(iris[,1:4]))
+anova(aov(Sepal.Length ~ Species, data=iris))
